@@ -1,0 +1,13 @@
+:root{color-scheme:dark;--p:#0c0c0d;--l:#232326;--w:#f4f4f5}
+body{margin:0;height:100vh;display:grid;grid-template-rows:auto 1fr 40vh;background:#050505;color:var(--w);font:13px 'Bahnschrift',system-ui}
+header{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:var(--p);border-bottom:1px solid var(--l);position:relative;overflow:hidden;animation:in .5s both}
+header::before{content:"BENCHMIND";letter-spacing:.14em;font-size:17px;align-self:center;margin-right:auto}
+body.busy header::after{content:"";position:absolute;bottom:0;left:0;height:2px;width:30%;background:#fff;box-shadow:0 0 12px #fff;animation:run 1s linear infinite}
+button,select{font:inherit;background:var(--p);color:var(--w);border:1px solid var(--l);padding:6px 12px;transition:.2s;cursor:pointer}
+button:hover{border-color:var(--w);box-shadow:0 0 14px #fff3}button:disabled{opacity:.4}button:focus-visible{outline:2px solid #fff}
+#upload,#probe{background:var(--w);color:#000}
+#editor{min-height:0}
+section{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;padding:8px;min-height:0;border-top:1px solid var(--l);background:var(--p);animation:in .7s both}
+#plot{width:100%}pre{width:100%;height:calc(100% - 170px);overflow:auto;margin:0;white-space:pre-wrap;font:12px/1.6 Consolas,monospace;color:#d4d4d8}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}@keyframes run{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
