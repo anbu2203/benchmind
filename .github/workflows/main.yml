@@ -1,0 +1,32 @@
+name: Windows installer
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q -o benchmind-v0.4.zip
+        shell: bash
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - run: |
+          gh release download v1.6.0 --repo arduino/arduino-cli --pattern '*_Windows_64bit.zip' --output cli.zip
+          unzip -o cli.zip -d benchmind/src-tauri/bin
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: npm install
+        working-directory: benchmind
+      - run: npx tauri build
+        working-directory: benchmind
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: benchmind/src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
+          
