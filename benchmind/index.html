@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>BenchMind</title>
+<header><button id="open">Open sketch</button><button id="save">Save</button>
+<select id="board"><option value="arduino:avr:uno">Arduino Uno</option><option value="arduino:avr:nano">Arduino Nano</option><option value="arduino:avr:mega">Arduino Mega</option><option value="esp32:esp32:esp32">ESP32</option><option value="esp32:esp32:esp32s3">ESP32-S3</option></select>
+<select id="port"></select><button id="refresh">Refresh ports</button>
+<button id="compile">Compile</button><button id="upload">Upload</button>
+<button id="probe">Probe I2C</button><button id="core">Install board support</button></header>
+<div id="editor"></div>
+<section><select id="baud"><option>115200</option><option>9600</option><option>921600</option></select><button id="monitor">Start monitor</button><button id="clear">Clear</button><div id="plot"></div><pre id="log">Open a .ino file to begin.
+</pre></section>
+<script type="module" src="/src/main.js"></script>

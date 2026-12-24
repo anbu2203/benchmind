@@ -1,0 +1,4 @@
+{"productName":"BenchMind","version":"0.4.0","identifier":"dev.benchmind.ide",
+"build":{"beforeDevCommand":"npm run dev","devUrl":"http://localhost:1420","beforeBuildCommand":"npm run build","frontendDist":"../dist"},
+"app":{"windows":[{"title":"BenchMind","width":1100,"height":750}],"security":{"csp":null}},
+"bundle":{"active":true,"targets":["nsis"],"resources":{"bin/":"bin/"},"icon":["icons/icon.png","icons/icon.ico"]}}
